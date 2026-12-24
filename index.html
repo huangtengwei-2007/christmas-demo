@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>🎄 圣诞贺卡</title>
+<title>🎄 丁咚锵 丁咚锵  🎄</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -15,7 +15,6 @@
   }
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   .scene { position: relative; z-index: 2; perspective: 1500px; }
-  /* 👇 贺卡尺寸加大 */
   .card {
     width: min(90vw, 460px, 70vh); aspect-ratio: 3 / 4;
     cursor: pointer; outline: none; user-select: none;
@@ -65,35 +64,33 @@
   .greet { font-size: 15px; letter-spacing: .2em; color: #9a7b4f; margin: 0; }
   .msg { font-size: 17px; line-height: 2.05; letter-spacing: .04em; margin: 0; }
   .sign { font-size: 14px; letter-spacing: .14em; color: #9a7b4f; margin: 4px 0 0; }
-
   .open-letter-btn {
     margin-top: 8px; padding: 10px 22px; font-size: 14px; letter-spacing: .12em;
     color: #7a5b32; background: rgba(255,250,235,.75);
     border: 1px solid rgba(190,150,85,.55); border-radius: 999px; cursor: pointer; font-family: inherit;
   }
 
-  /* 折叠信笺 */
-  .letter-overlay, .password-overlay {
-    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(4,8,15,.74); backdrop-filter: blur(4px);
-    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease;
+  .letter-overlay {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    background: rgba(4,8,15,.78); backdrop-filter: blur(5px);
+    overflow-y: auto; padding: 24px 16px;
   }
-  .letter-overlay { z-index: 10; padding: 24px 16px; }
-  .password-overlay { z-index: 20; padding: 20px; }
-  .letter-overlay.show, .password-overlay.show { opacity: 1; visibility: visible; }
-
+  .letter-overlay.show { display: block; }
   .letter-paper {
-    width: min(94vw, 500px); max-height: 82vh; display: flex; flex-direction: column;
+    width: min(94vw, 520px); margin: 0 auto;
+    display: flex; flex-direction: column;
     background: linear-gradient(160deg, #fffdf7 0%, #fbf3e2 55%, #f2e2c5 100%);
     border: 1px solid rgba(195,155,90,.6); border-radius: 14px;
     box-shadow: 0 30px 70px rgba(0,0,0,.55);
-    transform-origin: top center; transform: scaleY(.01) rotateX(-25deg);
-    opacity: 0; transition: transform .6s cubic-bezier(.25,.9,.3,1), opacity .45s ease;
+    transform-origin: top center;
+    animation: paperUnfold .55s cubic-bezier(.25,.9,.3,1) both;
   }
-  .letter-overlay.show .letter-paper { transform: scaleY(1) rotateX(0deg); opacity: 1; }
-
+  @keyframes paperUnfold {
+    from { transform: scaleY(.01) rotateX(-20deg); opacity: 0; }
+    to   { transform: scaleY(1) rotateX(0deg); opacity: 1; }
+  }
   .letter-content {
-    padding: 26px 24px 20px; overflow-y: auto; color: #4b3722;
+    padding: 28px 26px 16px; color: #4b3722;
     line-height: 2.0; font-size: 16px; white-space: pre-wrap; word-break: break-word;
   }
   .letter-header {
@@ -104,59 +101,111 @@
     content: ""; flex: 1; height: 1px;
     background: linear-gradient(to right, transparent, rgba(170,130,70,.45), transparent);
   }
+
+
+  .corner-fold-wrap {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 22px 16px 0;
+  }
+  .corner-fold-btn {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: transform .25s ease;
+    font-family: inherit;
+  }
+  .corner-fold-btn:hover { transform: translate(-2px, -2px); }
+  .corner-fold-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(-4px -4px 6px rgba(90, 60, 20, .22));
+  }
+
   .letter-close {
     margin: 0 auto 16px; padding: 10px 24px; font-size: 13px; letter-spacing: .12em;
     color: #7a5b32; background: rgba(255,250,235,.85);
     border: 1px solid rgba(190,150,85,.55); border-radius: 999px; cursor: pointer; font-family: inherit;
   }
 
-  /* 密码框 */
-  .password-panel {
-    width: min(92vw, 360px); padding: 30px 26px 26px; border-radius: 20px;
+  .passphrase-overlay {
+    position: fixed; inset: 0; z-index: 25;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(4,8,15,.78); backdrop-filter: blur(5px);
+    opacity: 0; visibility: hidden; transition: .3s ease;
+  }
+  .passphrase-overlay.show { opacity: 1; visibility: visible; }
+  .passphrase-panel {
+    width: min(90vw, 360px); padding: 28px 24px 24px; border-radius: 18px;
     background: linear-gradient(165deg, #fffdf7 0%, #f8efd9 100%);
-    border: 1px solid rgba(195,155,90,.65); box-shadow: 0 26px 60px rgba(0,0,0,.55);
+    border: 1px solid rgba(195,155,90,.65);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
     text-align: center; color: #4b3722;
   }
-  .password-title { margin: 0 0 6px; font-size: 18px; letter-spacing: .12em; color: #7a5b32; }
-  .password-sub { margin: 0 0 18px; font-size: 13px; color: #9a7b4f; }
-  .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 10px; }
-  .pin-dot {
-    width: 46px; height: 54px; border-radius: 10px;
-    border: 1.5px solid rgba(180,140,80,.55); background: rgba(255,255,255,.65);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 600; color: #7a5b32;
+  .passphrase-title { margin: 0 0 6px; font-size: 17px; color: #7a5b32; letter-spacing: .1em; }
+  .passphrase-sub { margin: 0 0 16px; font-size: 12.5px; color: #9a7b4f; }
+  .passphrase-input {
+    width: 100%; padding: 12px 14px; font-size: 16px; font-family: inherit;
+    color: #4b3722; background: rgba(255,255,255,.75);
+    border: 1.5px solid rgba(180,140,80,.55); border-radius: 10px;
+    outline: none; text-align: center; letter-spacing: .08em;
   }
-  .pin-dot.filled { background: #fffaf0; box-shadow: 0 0 0 3px rgba(255,200,90,.22); }
-  .pin-dots.shake { animation: shake .4s ease; }
-  @keyframes shake {
-    0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)}
-    40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+  .passphrase-input:focus { border-color: #d4a24c; box-shadow: 0 0 0 3px rgba(255,200,90,.25); }
+  .passphrase-error {
+    height: 20px; margin: 8px 0 6px; font-size: 12.5px; color: #c0392b; opacity: 0;
   }
-  .pin-input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
-  .password-error {
-    height: 20px; margin: 2px 0 10px; font-size: 13px; color: #c0392b; opacity: 0;
+  .passphrase-error.show { opacity: 1; }
+  .passphrase-btn {
+    width: 100%; padding: 11px 0; font-size: 14.5px; font-family: inherit;
+    color: #5b4428; background: rgba(255,250,235,.9);
+    border: 1px solid rgba(190,150,85,.55); border-radius: 999px; cursor: pointer;
+    letter-spacing: .1em;
   }
-  .password-error.show { opacity: 1; }
-  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-  .pin-key {
-    padding: 14px 0; font-size: 20px; font-family: inherit; color: #5b4428;
-    background: rgba(255,252,242,.9); border: 1px solid rgba(190,150,85,.45);
-    border-radius: 12px; cursor: pointer;
-  }
-  .pin-key.fn { font-size: 14px; color: #9a7b4f; }
 
-  /* 音乐播放器 */
+  .inner-letter-overlay {
+    position: fixed; inset: 0; z-index: 22; display: none;
+    background: rgba(4,8,15,.82); backdrop-filter: blur(5px);
+    overflow-y: auto; padding: 24px 16px;
+  }
+  .inner-letter-overlay.show { display: block; }
+  .inner-letter-paper {
+    width: min(94vw, 520px); margin: 0 auto;
+    background: linear-gradient(160deg, #fffef9 0%, #fbf4e4 55%, #f4e6cc 100%);
+    border: 1px solid rgba(195,155,90,.65); border-radius: 14px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.6);
+    animation: paperUnfold .55s cubic-bezier(.25,.9,.3,1) both;
+  }
+  .inner-letter-content {
+    padding: 30px 26px 24px; color: #4b3722;
+    line-height: 2.0; font-size: 16px; white-space: pre-wrap; word-break: break-word;
+  }
+  .inner-letter-close {
+    display: block; margin: 0 auto 18px; padding: 10px 24px; font-size: 13px;
+    color: #7a5b32; background: rgba(255,250,235,.85);
+    border: 1px solid rgba(190,150,85,.55); border-radius: 999px; cursor: pointer;
+    font-family: inherit;
+  }
+
   .music-player {
     position: fixed; top: 18px; right: 18px; z-index: 30;
     display: flex; align-items: center; gap: 10px;
     padding: 7px 14px 7px 7px; border-radius: 999px;
     background: rgba(13,33,28,.62); border: 1px solid rgba(255,214,120,.38);
-    backdrop-filter: blur(8px); color: #ffdf9b; user-select: none;
+    backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    color: #ffdf9b; user-select: none;
   }
   .music-disc {
     width: 34px; height: 34px; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #3f6f5c, #123026 70%);
-    border: 1px solid rgba(255,214,120,.55); display: grid; place-items: center; cursor: pointer;
+    border: 1px solid rgba(255,214,120,.55);
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
   }
   .music-disc::before {
     content: ""; width: 9px; height: 9px; border-radius: 50%;
@@ -165,13 +214,63 @@
   .music-player.playing .music-disc { animation: spinDisc 5s linear infinite; }
   @keyframes spinDisc { to { transform: rotate(360deg); } }
   .music-info { display: flex; flex-direction: column; line-height: 1.25; }
-  .music-name { font-size: 11.5px; color: #ffe9bd; }
-  .music-status { font-size: 10px; color: rgba(255,235,190,.6); }
+  .music-name { font-size: 11.5px; letter-spacing: .08em; color: #ffe9bd; }
+  .music-status { font-size: 10px; letter-spacing: .08em; color: rgba(255,235,190,.6); }
   .music-toggle {
     width: 28px; height: 28px; border-radius: 50%;
-    border: 1px solid rgba(255,214,120,.45); background: rgba(255,250,235,.12);
-    color: #ffdf9b; font-size: 12px; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid rgba(255,214,120,.45);
+    background: rgba(255,250,235,.12); color: #ffdf9b;
+    font-size: 12px; display: grid; place-items: center; cursor: pointer;
+    flex-shrink: 0; font-family: inherit;
   }
+
+  .password-overlay {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(4,8,15,.72); backdrop-filter: blur(5px);
+    opacity: 0; visibility: hidden; transition: .35s ease;
+  }
+  .password-overlay.show { opacity: 1; visibility: visible; }
+  .password-panel {
+    width: min(90vw, 320px); padding: 28px 24px 24px; border-radius: 20px;
+    background: linear-gradient(165deg, #fffdf7 0%, #f8efd9 100%);
+    border: 1px solid rgba(195,155,90,.65); box-shadow: 0 26px 60px rgba(0,0,0,.55);
+    text-align: center; color: #4b3722;
+    transform: translateY(16px) scale(.96);
+    transition: transform .4s cubic-bezier(.25,.9,.3,1);
+  }
+  .password-overlay.show .password-panel { transform: translateY(0) scale(1); }
+  .password-title { margin: 0 0 6px; font-size: 16px; letter-spacing: .12em; color: #7a5b32; }
+  .password-sub { margin: 0 0 18px; font-size: 12px; color: #9a7b4f; letter-spacing: .08em; }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 10px; }
+  .pin-dot {
+    width: 42px; height: 50px; border-radius: 10px;
+    border: 1.5px solid rgba(180,140,80,.55); background: rgba(255,255,255,.65);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 600; color: #7a5b32;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .pin-dot.filled { background: #fffaf0; box-shadow: 0 0 0 3px rgba(255,200,90,.22); }
+  .pin-dot.active { border-color: #d4a24c; box-shadow: 0 0 0 3px rgba(255,200,90,.35); }
+  .pin-dots.shake { animation: shake .4s ease; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+  }
+  .pin-input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .password-error {
+    height: 20px; margin: 2px 0 10px; font-size: 12px; color: #c0392b; opacity: 0; transition: opacity .2s;
+  }
+  .password-error.show { opacity: 1; }
+  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .pin-key {
+    padding: 12px 0; font-size: 18px; font-family: inherit; color: #5b4428;
+    background: rgba(255,252,242,.9); border: 1px solid rgba(190,150,85,.45);
+    border-radius: 12px; cursor: pointer; user-select: none;
+  }
+  .pin-key:hover { background: #fff9e8; }
+  .pin-key:active { transform: scale(.95); background: #f5e6c8; }
+  .pin-key.fn { font-size: 13px; color: #9a7b4f; }
 
   .light { animation: blink 2.2s ease-in-out infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
@@ -184,10 +283,10 @@
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <aside class="music-player" id="musicPlayer">
-  <div class="music-disc" id="musicDisc"></div>
+  <div class="music-disc" id="musicDisc" title="点击唱片播放/暂停"></div>
   <div class="music-info">
-    <span class="music-name">圣诞音乐</span>
-    <span class="music-status" id="musicStatus">未播放</span>
+    <span class="music-name">这什么歌？</span>
+    <span class="music-status" id="musicStatus">emmm~</span>
   </div>
   <button class="music-toggle" id="musicToggle" type="button">▶</button>
   <audio id="bgm" src="123.mp3" loop preload="auto"></audio>
@@ -208,15 +307,14 @@
           <g id="lights-group" stroke="none"></g>
         </svg>
         <h1 class="title">Merry<br>Christmas</h1>
-        <p class="hint">轻触卡片打开</p>
+        <p class="hint">啊哈，这就是贺卡噢😋</p>
       </section>
-
       <section class="face face-back">
-        <p class="greet">亲 爱 的 朋 友</p>
-        <p class="msg">愿这一年所有的温柔与热爱，<br>都在这个冬天开出花来。</p>
-        <p class="msg">圣诞快乐，新年顺意。</p>
-        <button class="open-letter-btn" id="openLetterBtn" type="button">📩 展开信件</button>
-        <p class="sign">🎄 圣诞老人 敬上</p>
+        <p class="greet">致 很 cool 的 支 书</p>
+        <p class="msg">愿冬天既有洁白的落雪<br>也有身边的惊喜</p>
+        <p class="msg">圣诞快乐  新年顺意</p>
+        <button class="open-letter-btn" id="openLetterBtn" type="button">📩 起码暂时还是正常的</button>
+        <p class="sign">🎄 夜落赤枫 敬上</p>
       </section>
     </div>
   </div>
@@ -225,34 +323,143 @@
 <div class="letter-overlay" id="letterOverlay">
   <div class="letter-paper">
     <div class="letter-content" id="letterContent">
-      <div class="letter-header">致 我 最 珍 视 的 你</div>
-亲爱的朋友：
+      <div class="letter-header">哇噢，我说学东西就该用来干这个</div>
+Dear Yu Fragrant pear:
 
-展信佳。又是一年圣诞。
+展信佳。这是认识支书后的第一个圣诞捏。
 
-这一年里，我们或许都经历了不少忙碌与变化，也走过了一些漫长的夜晚。但好在，冬天总会如约而至，而雪落下来的声音，会让人想起很多温柔的事。
+这封信是没困的时候写的，所以应该看起来不会很奇怪吧？
 
-我想感谢你出现在我的生活里。那些一起走过的路、聊过的话、分享过的快乐和难过，都是我这一年里最珍贵的收藏。
+emm，我记忆里唯一一次看到雪是在长隆？如果说经历过的话，那还真比支书运气好一点（起码还有个08大雪不是）。所以说出生的季节真的会影响一个人的性格吗？但如果这样的话，怎么感觉我和支书在线上的性格是反过来的，但好像线下又符合这个说法了，支书真的不是现充吗🧐。
 
-愿你在新的一年里，想要的都拥有，得不到的都释怀；愿你眼里有光，心中有爱，脚下有路。
+不过想到每当想到这个，感觉朴树的一首歌挺搭的，那个《生如夏花》，好奇怪啊，我居然在冬天聊夏天。那其实还可以聊春天、秋天。
+
+我们对待一个季节的态度，到底是因为什么呢？如果说我喜欢春天，是因为我喜欢那种“天街小雨润如酥”，清明踏青晨泛雾，的那种乡野气息，每年春天，回到老家，或许又看到了几个新面孔，带着小针织帽，跟着大伙一起上山。在一个大家因为昔人而聚在一起的日子，闻着艾草的清香，身上磨烂的衣服和脚边泥泞的黄土，感受到的却是新一年的开始。宁静的春天，一切都还在纱雾中休息，热闹的春天，一场雨便让天空、深山、河流都动起来了。适合《flee towards spring》。
+
+如果说我喜欢夏天，那也不至于是因为炎热的天气，但夏天却又正好跟人生中很多重要的时间撞上了，中考，高考，以及树荫，还有冰淇淋。我的小学是在乡镇小学度过的，两条公路在大山前不断延申，一个小镇就散布在公路两旁，我在那认识了好多人（特别我从两岁左右就被扔去幼儿园了，导致有些大我一两届的都是我幼儿园同学），还有我爸妈同事的孩子。加上我有四个人，但最后只剩下一个在联系的（主要另外两个人都天天欺负我。。。）。后来小升初，我在过完一个暑假之后就去到县城上学了，之前的同学偶尔也就回一次老家的时候见到，虽然不至于像是鲁迅说的那种“厚障壁”，但大家之间也还是无法再多说些什么。高中又到广州，每学期坐十个小时的车回家，然后可能见一面又匆匆别过。燥热的夏天里，唯有树荫可以供一个人好好坐下来，安静的回忆往事。和朋友见面，第一句话往往是去买个冰淇淋。
+感觉有热浪的夏天应该配一首《往事只能回味》，夏天最容易穿越回小时候了。
+说回来南半球现在是夏天来着，夏天过春节？广东已经体验过了。
+
+但我还是觉得秋天不错，当一年开始落幕的时候（但其实南粤的树都是春天落叶的来着）。人们却不断地相遇。新学期的开始，后面就到了中秋节，老家街边种了很多桂花，每逢秋日月圆，香气就可以弥漫在城市中。而且秋天的落叶被风吹动的时候也挺好看的，在粤北，有些山上种了很多银杏树，太阳一照，金晃晃的一大片————一个混杂了热闹与冷清的季节。不过也是在秋天遇见了支书捏。秋天感觉就应该是倾斜的阳光和格子桌布与木质的窗台还有垂下来的花，可惜在大城市很难找到。也许需要一首《you'll see》或者随便一首伍佰的五字歌曲来衬托一下。
+
+当然，冬天那得要分情况了。如果能看到雪的话还是很好玩的，可惜昆明没有。我也没有。所以请不要奇怪这个球里的雪为什么是飘在天上的，因为我也没见过一点点降在地上的雪长什么样。对冬天的印象就是永远不能暖起来的四肢，以及泛着红光的暖炉。现在再加上缩着脖子的双马尾支书？（但平时好像也没见到🤔）。这样的天可千万不能冷到。哎呀，冬天不论是街边的橙黄路灯还是天上的皎洁月光都很好看捏。
+
+这个球球原本是满的，但是由于我这糟糕的手艺导致它总在不知名的地方漏点出来，最后就给炸弹狂脑袋上留了片天空，再加上悬浮液得加点甘油，好像于情于理它跟炸弹也差不了多少了。听说热敷对腹痛有点用？应该是吧。突然好奇支书吃的什么泡面居然会没有肉，难道是清汤荞麦面？其实时不时梦到胡闹厨房环节，已经虚空做出了好几道吃不出肉味的菜了😋。但是即使不吃肉，支书平时还是要吃点蛋白质吧。
+
+年尾了，依旧是回顾过去的环节，居然已经开始幻想过年能领红包了（虽然广东的红包跟没有一样）。按老家的规矩，我这个状况应该还不需要当出血的人，好像一般是工作了的才要包红包。就是不知道堂哥要没，以前天天吃奇怪的东西给自己吃出问题了现在工作老是不稳定。如果今年回老家有下雪的话拍两张给支书看看。
+
+这下真的是期末周破防时刻了，怎么都那么喜欢让我们手写论文啊，习惯打字之后真的觉得纸质作业想要修改太难了。还得去打印那个python作业报告，记得要用黄色a3卡纸当封面来着。话说支书的小程序做的怎么样了————目前也是在和bug斗智斗勇吗？欸说起来，看到说吃辣椒是不会爆痘的（广东另说。。。）所以肯定是休息原因了。
+
+等什么时候闲一点了，我一定要去把之前的码字大业捡起来。支书记得来看大份噢。🤓
+
+按理来说，我在支书东边150米，会比支书早0.35秒进入第二天，所以，应该是我比支书早说圣诞快乐才对噢。
+
+世间繁华一时，四季流转不断，得幸与君相逢，唯愿共友同乐。
+
+好好吃饭，好好睡觉。
 
 圣诞快乐，新年顺意。
 
-                                    —— 爱你的朋友
+                                    —— htw
     </div>
-    <button class="letter-close" id="letterCloseBtn" type="button">收 起 信 件</button>
+    <div class="corner-fold-wrap">
+      <button class="corner-fold-btn" id="cornerBtn" type="button" aria-label="翻开折角进入里信">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="foldPaperGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d9be8a"/>
+              <stop offset="45%" stop-color="#f3e3c4"/>
+              <stop offset="100%" stop-color="#fffdf7"/>
+            </linearGradient>
+            <linearGradient id="foldCreaseGrad" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="rgba(80,50,15,.42)"/>
+              <stop offset="14%" stop-color="rgba(80,50,15,.14)"/>
+              <stop offset="28%" stop-color="rgba(80,50,15,0)"/>
+            </linearGradient>
+            <radialGradient id="tipLightGrad" cx="92%" cy="8%" r="35%">
+              <stop offset="0%" stop-color="rgba(255,255,255,.95)"/>
+              <stop offset="55%" stop-color="rgba(255,255,255,.15)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+          </defs>
+          <polygon points="120,18 120,120 18,120" fill="rgba(70,45,15,.22)" filter="url(#softShadow)"/>
+          <polygon points="120,0 120,120 0,120" fill="url(#foldPaperGrad)"/>
+          <polygon points="120,0 120,120 0,120" fill="url(#foldCreaseGrad)"/>
+          <polygon points="120,0 120,120 0,120" fill="url(#tipLightGrad)"/>
+          <line x1="120" y1="0" x2="0" y2="120" stroke="rgba(120,85,40,.35)" stroke-width="1"/>
+          <text x="86" y="96" text-anchor="middle"
+                transform="rotate(-45 86 96)"
+                fill="#6b4b22" font-size="12" font-weight="600"
+                style="letter-spacing:.06em; text-shadow:0 1px 0 rgba(255,255,255,.8);">
+            里面是什么？
+          </text>
+        </svg>
+      </button>
+    </div>
+    <button class="letter-close" id="letterCloseBtn" type="button">真 的 就 收 起 来 啦 ？</button>
+  </div>
+</div>
+
+<div class="passphrase-overlay" id="passphraseOverlay">
+  <div class="passphrase-panel">
+    <h3 class="passphrase-title">来猜个暗号？（tips：圆的）</h3>
+    <p class="passphrase-sub">说好噢，里面的是困的时候写的<br>虽然也没多发癫但，说好支书不能讨厌我</p>
+    <input class="passphrase-input" id="passphraseInput" type="text" autocomplete="off" placeholder="在这里输入暗号..." />
+    <div class="passphrase-error" id="passphraseError">黄色的来着，再想想看（也有可能是绿的？）</div>
+    <button class="passphrase-btn" id="passphraseSubmit" type="button">支 书 确 定 噢</button>
+  </div>
+</div>
+
+<!-- 里信 -->
+<div class="inner-letter-overlay" id="innerLetterOverlay">
+  <div class="inner-letter-paper">
+    <div class="inner-letter-content" id="innerLetterContent">
+      <div class="letter-header">虽然但是，我还是要说，支书她真的很可爱</div>
+什么，居然是新宿决战！
+
+哇哦，其实我也不知道支书到底会不会看，但这是我能想到的既能显得正常又能发癫的最好方法惹。
+
+哇，突然意识到支书每天都要面对我这个super抽象人。
+
+emm，支书告诫说现在不要有那个念头。嗯，毕竟我也不希望穿着猫娘cos服去操场跑三圈。所以支书肯定可以放心窝不打算干那种事。很长一段时间内，在我眼里，支书会是我很重要的朋友吧。既然支书说没那个想法，那这个朋友应该会当的很开心才对？
+
+我的天啊。支书是否看出过我是个很容易退缩的人。很多时候都胆小的很。
+
+好多想问的却又不敢问，不知道我的傻里傻气地写了一堆有的没的的笔记到底有没有用；不知道支书看待我是否和当初一样呢（htw在说什么呢？当初是什么时候）。撕，这都在说啥呢，pass掉。
+
+感觉支书也是那种好像很容易融入大家，但是却也很享受自己觉得舒适环境的人，如果不能有一个时候让自己缓缓那可真是太累了，所以支书愿意每天每天搭理我已经十分开心了。就这样慢慢过着，“人生，于世上，有几多~~”
+
+呀，期待圣诞限定支书，元旦限定支书，但感觉cos服都好冷的样子，支书可千万不要冻着了。至于那个发圈的话，留给长发支书吧。
+
+怎么说捏，如果去问从过去到现在认识我的人，应该没谁会说窝不大方（小学魔丸期不算！），即使有时候真觉得麻烦也会帮忙。但是几乎没有谁会让我发自内心的觉得，整点杂七杂八的活儿会让窝很开心，也许南京的朋友算一个？他生日的时候既不发朋友圈也不打声招呼，还得窝亲自飞过去吓他一跳。现在，也许支书算一个？支书总是跟我说不要搞那么多麻烦事，嗯，我知道的，支书到时候又要说压力大了。哎呀，这不是认识后的第一格圣诞节吗，又特别想看雪，那就有仪式感一点呗。会有时间让支书降压的啦。
+
+但即使是朋友，我也会说支书豪堪，支书的短发豪堪，支书的长发豪堪，支书的ootd豪堪，支书的耳钉豪堪。
+
+怎么说捏，虽然是有点迷糊的，但写这里面的东西我老纠结了写啥好。写啥好？不知道，想啥写啥。
+
+窝又不是圣诞老爷爷，怎么知道写什么好，而且驯鹿还要下班呢，大脑已经在抗议了，可惜了还没到周末，也不能来一杯安慰一下它。我要喝三瓶😎。
+
+噢噢，支书给我发消息了，那就写到这吧。回复丸我要去支援五条老师了。
+
+这拧巴的友谊。
+
+    </div>
+    <button class="inner-letter-close" id="innerLetterCloseBtn" type="button">真 是 太 尴 尬 了</button>
   </div>
 </div>
 
 <div class="password-overlay" id="passwordOverlay">
   <div class="password-panel">
-    <h2 class="password-title">输入四位密码</h2>
-    <p class="password-sub">打开属于你的圣诞祝福</p>
+    <h2 class="password-title">因为过于无聊所以设了个密码</h2>
+    <p class="password-sub">噢，那密码肯定是跟礼物放在一起啦</p>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
     <input class="pin-input" id="pinInput" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" />
-    <div class="password-error" id="passwordError">密码不正确，请再试一次</div>
+    <div class="password-error" id="passwordError">我应该没设错吧？</div>
     <div class="pin-keypad" id="pinKeypad">
       <button class="pin-key" data-key="1">1</button>
       <button class="pin-key" data-key="2">2</button>
@@ -263,43 +470,49 @@
       <button class="pin-key" data-key="7">7</button>
       <button class="pin-key" data-key="8">8</button>
       <button class="pin-key" data-key="9">9</button>
-      <button class="pin-key fn" data-key="clear">清空</button>
+      <button class="pin-key fn" data-key="clear">好多炸弹</button>
       <button class="pin-key" data-key="0">0</button>
-      <button class="pin-key fn" data-key="back">退格</button>
+      <button class="pin-key fn" data-key="back">一颗炸弹</button>
     </div>
   </div>
 </div>
-
 <script>
 (function () {
   const PASSWORD = "1225";
+  const PASSPHRASE = "土豆";
+    // 12月25日前不能打开
+  const now = new Date();
+  const unlockDate = new Date(now.getFullYear(), 11, 24, 23, 12, 25); // 当年12月25日 0点
+  if (now < unlockDate) {
+    alert("emm，我设定好像是十一点十二分二十五秒才能打开来着 🎄");
+    document.body.innerHTML = "";
+    return;
+  }
 
-  // 1. 音乐
+  // 音乐
   const bgm = document.getElementById("bgm");
   const musicPlayer = document.getElementById("musicPlayer");
   const musicToggle = document.getElementById("musicToggle");
   const musicStatus = document.getElementById("musicStatus");
   const musicDisc = document.getElementById("musicDisc");
-
   function updateMusicUI(isPlaying) {
     musicPlayer.classList.toggle("playing", isPlaying);
     musicToggle.textContent = isPlaying ? "⏸" : "▶";
-    musicStatus.textContent = isPlaying ? "正在播放" : "点击播放";
+    musicStatus.textContent = isPlaying ? "也就这一首" : "卡卡的？";
   }
   function playMusic() {
     bgm.play().then(() => updateMusicUI(true)).catch(() => {
-      musicStatus.textContent = "点击播放器重试";
+      musicStatus.textContent = "没坏吧？重试一次？";
       updateMusicUI(false);
     });
   }
   function pauseMusic() { bgm.pause(); updateMusicUI(false); }
-  function toggleMusic() { if (bgm.paused) playMusic(); else pauseMusic(); }
-  musicToggle.addEventListener("click", toggleMusic);
-  musicDisc.addEventListener("click", toggleMusic);
+  musicToggle.addEventListener("click", () => { if (bgm.paused) playMusic(); else pauseMusic(); });
+  musicDisc.addEventListener("click", () => { if (bgm.paused) playMusic(); else pauseMusic(); });
   bgm.addEventListener("play", () => updateMusicUI(true));
   bgm.addEventListener("pause", () => updateMusicUI(false));
 
-  // 2. 随机彩灯
+  // 随机彩灯
   const lightsGroup = document.getElementById("lights-group");
   const lightColors = ["#ff6b6b","#ffd93d","#6ee7ff","#c084fc","#7cffb2"];
   const treeLevels = [
@@ -324,7 +537,7 @@
     lightsGroup.appendChild(c);
   }
 
-  // 3. 雪花
+  // 雪花
   const canvas = document.getElementById("snow");
   const ctx = canvas.getContext("2d");
   let W, H, flakes = [];
@@ -351,7 +564,7 @@
   }
   requestAnimationFrame(frame);
 
-  // 4. 密码与翻卡 + 自动播放音乐
+  // 四位密码
   const card = document.getElementById("card");
   const passwordOverlay = document.getElementById("passwordOverlay");
   const pinDots = document.getElementById("pinDots");
@@ -364,6 +577,7 @@
   function updateDots() {
     pinDotEls.forEach((d, i) => {
       d.classList.toggle("filled", i < currentPin.length);
+      d.classList.toggle("active", i === currentPin.length);
       d.textContent = i < currentPin.length ? "●" : "";
     });
   }
@@ -372,6 +586,7 @@
     currentPin = ""; updateDots();
     passwordError.classList.remove("show");
     pinInput.value = "";
+    setTimeout(() => pinInput.focus(), 200);
   }
   function closePassword() { passwordOverlay.classList.remove("show"); }
 
@@ -390,17 +605,14 @@
       }, 500);
     }
   }
-
   pinInput.addEventListener("input", () => {
     currentPin = pinInput.value.replace(/\D/g, "").slice(0, 4);
     pinInput.value = currentPin;
     updateDots(); passwordError.classList.remove("show");
     if (currentPin.length === 4) checkPassword();
   });
-
   pinKeypad.addEventListener("click", (e) => {
-    const btn = e.target.closest(".pin-key");
-    if (!btn) return;
+    const btn = e.target.closest(".pin-key"); if (!btn) return;
     const k = btn.dataset.key;
     if (k === "clear") { currentPin = ""; pinInput.value = ""; updateDots(); return; }
     if (k === "back") { currentPin = currentPin.slice(0, -1); pinInput.value = currentPin; updateDots(); return; }
@@ -409,7 +621,6 @@
       if (currentPin.length === 4) setTimeout(checkPassword, 120);
     }
   });
-
   card.addEventListener("click", (e) => {
     if (e.target.closest("#openLetterBtn")) return;
     if (card.classList.contains("open")) {
@@ -421,23 +632,57 @@
       playMusic();
     }
   });
-
   passwordOverlay.addEventListener("click", (e) => {
     if (e.target === passwordOverlay) closePassword();
   });
 
-  // 5. 折叠信笺
+  // 外信与折角
   const openLetterBtn = document.getElementById("openLetterBtn");
   const letterOverlay = document.getElementById("letterOverlay");
   const letterCloseBtn = document.getElementById("letterCloseBtn");
+  const cornerBtn = document.getElementById("cornerBtn");
   openLetterBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     letterOverlay.classList.add("show");
+    letterOverlay.scrollTop = 0;
   });
   letterCloseBtn.addEventListener("click", () => letterOverlay.classList.remove("show"));
   letterOverlay.addEventListener("click", (e) => {
     if (e.target === letterOverlay) letterOverlay.classList.remove("show");
   });
+
+  // 暗号与里信
+  const passphraseOverlay = document.getElementById("passphraseOverlay");
+  const passphraseInput = document.getElementById("passphraseInput");
+  const passphraseError = document.getElementById("passphraseError");
+  const passphraseSubmit = document.getElementById("passphraseSubmit");
+  const innerLetterOverlay = document.getElementById("innerLetterOverlay");
+  const innerLetterCloseBtn = document.getElementById("innerLetterCloseBtn");
+
+  cornerBtn.addEventListener("click", () => {
+    passphraseOverlay.classList.add("show");
+    passphraseInput.value = "";
+    passphraseError.classList.remove("show");
+    setTimeout(() => passphraseInput.focus(), 150);
+  });
+  function checkPassphrase() {
+    const val = passphraseInput.value.trim();
+    if (val === PASSPHRASE) {
+      passphraseOverlay.classList.remove("show");
+      letterOverlay.classList.remove("show");
+      innerLetterOverlay.classList.add("show");
+      innerLetterOverlay.scrollTop = 0;
+    } else {
+      passphraseError.classList.add("show");
+    }
+  }
+  passphraseSubmit.addEventListener("click", checkPassphrase);
+  passphraseInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkPassphrase(); });
+  passphraseOverlay.addEventListener("click", (e) => {
+    if (e.target === passphraseOverlay) passphraseOverlay.classList.remove("show");
+  });
+
+  innerLetterCloseBtn.addEventListener("click", () => innerLetterOverlay.classList.remove("show"));
 })();
 </script>
 </body>
