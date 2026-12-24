@@ -482,13 +482,6 @@ emm，支书告诫说现在不要有那个念头。嗯，毕竟我也不希望�
 (function () {
   const PASSWORD = "1225";
   const PASSPHRASE = "土豆";
-  const now = new Date();
-  const unlockDate = new Date(now.getFullYear(), 11, 24, 23, 12, 25); // 当年12月25日 0点
-  if (now < unlockDate) {
-    alert("emm，我设定好像是十一点十二分二十五秒才能打开来着 🎄");
-    document.body.innerHTML = "";
-    return;
-  }
 
   // 音乐
   const bgm = document.getElementById("bgm");
